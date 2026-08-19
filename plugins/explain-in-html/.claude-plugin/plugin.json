@@ -1,0 +1,11 @@
+{
+  "name": "explain-in-html",
+  "version": "1.0.0",
+  "description": "Respond with a rich, self-contained HTML page instead of plain text — diagrams, mockups, tables, multi-language switching — then open it in the browser. Output directory, language, theme, and editor deep-links are all configurable.",
+  "author": {
+    "name": "vast00",
+    "url": "https://github.com/vast00"
+  },
+  "license": "MIT",
+  "keywords": ["html", "report", "visualization", "explanation", "diagram"]
+}

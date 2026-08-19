@@ -1,0 +1,27 @@
+{
+  "name": "vast00-plugins",
+  "owner": {
+    "name": "vast00",
+    "url": "https://github.com/vast00"
+  },
+  "metadata": {
+    "description": "HTML explanation & code-report skills for Claude Code",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "explain-in-html",
+      "source": "./plugins/explain-in-html",
+      "description": "Respond with a rich, self-contained HTML page instead of plain text — diagrams, mockups, tables, multi-language switching — then open it in the browser. Output directory, language, theme, and editor deep-links are all configurable.",
+      "category": "productivity",
+      "tags": ["html", "report", "visualization", "explanation"]
+    },
+    {
+      "name": "code-changes-report",
+      "source": "./plugins/code-changes-report",
+      "description": "Generate a self-contained HTML report that walks a reader through a branch / PR / commit's code changes — file-by-file and end-to-end, with editor deep-links. Requires explain-in-html.",
+      "category": "productivity",
+      "tags": ["code-review", "diff", "pr", "html", "report"]
+    }
+  ]
+}

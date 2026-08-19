@@ -1,0 +1,120 @@
+---
+name: explain-in-html
+description: Respond with a rich HTML page instead of plain text, then open it in the browser. Use this skill whenever the user asks to "explain in HTML", "respond in HTML", "show me in a page", "make an HTML for this", "in html", or wants any response rendered as a visual HTML page. Works for any content — explanations, summaries, comparisons, research findings, code walkthroughs, lists, or any information that benefits from richer formatting than terminal text.
+---
+
+# Respond in HTML
+
+Render the response as a self-contained HTML file and open it in the browser.
+
+## Settings
+
+This skill is configurable. Before generating the page, resolve settings in this order
+(first match wins per key):
+
+1. Project settings: `.claude/explain-in-html.local.md` in the current project root
+2. User settings: `~/.claude/explain-in-html.local.md`
+3. The defaults below
+
+Settings live in the file's YAML frontmatter:
+
+```markdown
+---
+output_dir: ~/claude-html-reports     # where generated pages are written
+auto_open: true                        # open the page in the browser when done
+default_language: auto                 # language of the page when the user gives no signal:
+                                       #   "auto" = the language the user is conversing in,
+                                       #   or a fixed language ("en", "ja", "zh", "de", …)
+languages: ["en"]                      # the language set used when the user asks for a
+                                       # multi-language / switchable page without naming
+                                       # the languages (e.g. ["en", "ja", "zh"])
+theme: dark                            # "dark" | "light"
+editor: vscode                         # editor for file deep-links:
+                                       #   "vscode" | "vscode-insiders" | "cursor" |
+                                       #   "windsurf" | "none" | "custom"
+editor_link_template: ""               # only for editor: custom — a URL template with
+                                       # {path} and {line} placeholders, e.g.
+                                       #   "myeditor://open?file={path}&line={line}"
+---
+```
+
+Every key is optional; an absent key means its default. If neither file exists, use all
+defaults — never fail because settings are missing.
+
+## Workflow
+
+1. Resolve settings (above). Expand `~` in `output_dir` yourself before using it.
+2. Write the HTML file to `<output_dir>/<descriptive-name>.html` (create the directory
+   if it doesn't exist).
+3. If `auto_open` is true, open it with the platform's opener:
+   - macOS: `open <file>`
+   - Linux: `xdg-open <file>`
+   - Windows: `start "" <file>` (or `explorer.exe <file>` from WSL)
+
+## Language
+
+The point of this skill is a page the reader actually wants to read, so the language has to fit the reader.
+
+- **When the user gives no language signal**, follow `default_language`: with `auto`, write the
+  whole page — headings, body, captions, table labels — in the language the user has been
+  conversing in; with a fixed language code, always use that language.
+- **An explicit signal always wins.** If the user names a language ("explain in English",
+  "日本語で", "用中文") or writes the request in a language that clearly differs from the
+  setting, produce the page in that language instead.
+- **A multi-language request means all requested languages in one switchable page.** When the
+  user asks for the page "in N languages" and names them, use those; when they just say
+  "multi-language" / "all languages", use the `languages` setting. Include the same content in
+  every language within the single HTML file, and let the reader switch with a button. Show one
+  language at a time and keep the content identical across languages. Lay out the page, the
+  switcher, and every element however fits the content — don't follow any fixed format. Just
+  preserve these behaviors:
+  - **Always reachable** — the language buttons stay visible no matter how far the reader scrolls, so they can switch at any point.
+  - **Switching never moves anything** — changing language must not shift the layout or scroll position. The reader stays looking at the exact same place, only the words change, even when one language's text is longer or shorter than another's. (Keeping each text's variants in the same place and revealing only the active one is what gives this; how you do it is up to you.)
+  - **Remembers the choice** — once the reader picks a language, the page keeps showing it on refresh, on reopen, and even if the file is later regenerated. Persist the choice in three places and resolve it on load in this order: **URL anchor (`#lang=…`, so it's bookmarkable/shareable) → `localStorage` (key `explain_html_lang`) → cookie (`explain_html_lang`, ~1-year expiry) → the first language in the page's language list.** On every switch, write the choice to all three. Fall back to the page's first language when none is present or the stored value isn't one of this page's languages.
+- Code, identifiers, file paths, and API names stay as-is in any language — only translate the prose around them.
+
+## Show it, don't just write it
+
+The whole reason to answer in HTML instead of terminal text is that a browser can *show* things terminal text cannot: drawn shapes, rendered UI, side-by-side layouts, position, color, area. A page that uses none of this is wasting the medium. The common failure mode is a text document wearing CSS — styled cards, color-coded step lists, polished headings — which, however pretty, is still linear text the reader must parse line by line, rebuilding the structure in their head. Good visuals do that rebuilding for them.
+
+So before writing any HTML, look at each piece of content and ask: what is the most direct way to *show* this? The answer differs by content, and the range of forms is wide open. Some illustrations of what it can mean (inspiration, not a fixed menu):
+
+- Content with spatial or relational structure — a flow between actors, a topology, a lifecycle, layers, a timeline — becomes a **drawn diagram** (usually inline SVG): boxes placed in meaningful zones, numbered arrows for order, color distinguishing kinds of paths (write vs read, happy vs error, dashed for optional or deliberately-absent), with a one-line caption decoding it.
+- A discussion *about* UI becomes a **rendered mockup of that UI, in HTML itself** — simulate the screen. A difference between two designs or behaviors becomes two mockups side by side, or a before/after pair.
+- Enumerable facts, feature matrices, per-item status genuinely belong in **tables** — a table whose rows and columns let the reader cross-reference is showing something; a table whose cells hold paragraphs is just hiding prose in a grid.
+- Quantities become charts; comparisons become side-by-side panels; a sequence of interactions becomes a timeline or sequence drawing.
+
+Invent whatever form fits — HTML can render nearly anything. Two signs the page is working:
+
+- The reader gets the gist of the story from the visuals and their captions alone, before reading a single paragraph.
+- The prose refers into the visuals ("the dashed path", "the right-hand mockup"), rather than the visuals merely decorating the prose.
+
+Building a diagram or a mockup takes far more effort than emitting another styled list — spend that effort; it is most of the value of the page. It's a judgment call, not a quota: narrative still belongs in prose, and the question for each piece of content is simply whether the reader would benefit from *seeing* it rather than being told it.
+
+## Rules
+
+- All CSS must be inline in the HTML file — no external dependencies
+- Follow the `theme` setting: `dark` = dark background, light text; `light` = light background, dark text
+- Pick the right visual element for each piece of content (see "Show it, don't just write it" above): diagrams for structure, rendered mockups for UI, tables for cross-referenced facts, charts for quantities, code snippets for code, prose for narrative
+- The file must be fully standalone and readable in any browser
+- **Everything must be readable without horizontal scrolling.** Code blocks — and especially any explanatory annotations placed inside them — must wrap long lines to the container width; the reader never drags a horizontal scrollbar to finish reading a line. The one exception is content whose meaning depends on whitespace alignment (ASCII/box-drawing diagrams, column-aligned output): wrapping would destroy it, so that content alone may scroll sideways instead.
+  - The reflex that breaks this rule: styling code as `white-space: pre` + `overflow-x: auto` — the "editor look". It feels natural for code and silently reintroduces the scrollbar. However you structure a code block, everything it carries — line numbers, per-line highlighting, annotations — must survive line wrapping and still read cleanly.
+  - Verify before declaring done: at a normal window width, neither the page nor any block scrolls sideways — `scrollWidth <= clientWidth` on the scrolling element and on each code block — and the longest line actually wraps. Only a declared whitespace-alignment exception may fail this check.
+- **When referencing files from the local repo, render each file path as a clickable editor link** that opens the file at a relevant line, using the scheme selected by the `editor` setting (see below). Make it visibly read as a link (not just monospace text); pick whatever styling fits the page's theme. With `editor: none`, render paths as plain monospace text instead.
+
+### Editor deep-link format
+
+The `editor` setting selects the URL scheme; all of the first four share the same shape:
+
+| `editor` | Link format |
+|---|---|
+| `vscode` | `vscode://file/<absolute-path>:<line>[:<column>]` |
+| `vscode-insiders` | `vscode-insiders://file/<absolute-path>:<line>[:<column>]` |
+| `cursor` | `cursor://file/<absolute-path>:<line>[:<column>]` |
+| `windsurf` | `windsurf://file/<absolute-path>:<line>[:<column>]` |
+| `custom` | `editor_link_template` with `{path}` and `{line}` substituted |
+| `none` | no links — plain monospace paths |
+
+- The path goes verbatim after `://file` — on macOS/Linux the leading `/` of the absolute path becomes the second `/` after `file` (e.g. `vscode://file/Users/me/repo/src/foo.ts:42`). On Windows use the drive-letter path (`vscode://file/C:/repo/src/foo.ts:42`).
+- Always include a line number pointing at a meaningful location (a class, function, the relevant code section). Default to `:1` only when no specific line is more useful than the top of the file.
+- Use the project's absolute path from the current working directory — don't use relative paths or `${HOME}`/`~` shorthand; editor URL handlers won't expand them.

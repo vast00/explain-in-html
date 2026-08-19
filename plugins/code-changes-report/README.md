@@ -1,0 +1,46 @@
+# code-changes-report
+
+Generate a self-contained HTML report that walks a reader through a branch / PR / commit's code
+changes — file-by-file and end-to-end — so the author or a reviewer actually understands the
+change, not just sees a file list. Every changed line is shown, key files are badged, each file
+deep-links into your editor, and annotations explain *why* a line is in the change, not what it
+does.
+
+Two modes:
+
+- **`dev`** (default) — the author's private report: absolute local editor links, commit context
+  where it helps.
+- **`pr`** — shareable: personal paths scrubbed, relative links with an on-page "your repo root"
+  input box, commit-free, optional multi-language.
+
+**Requires the [`explain-in-html`](../explain-in-html/) plugin** — it owns the rendering shell
+(output directory, theme, editor-link scheme, browser opening). Install both.
+
+This skill is manual-only (`disable-model-invocation: true`): run it by naming it or via
+`/code-changes-report`. Remove that frontmatter line in `skills/code-changes-report/SKILL.md`
+if you want Claude to trigger it on its own.
+
+## Configuration
+
+Works with zero configuration. To customize, create `.claude/code-changes-report.local.md` in a
+project or `~/.claude/code-changes-report.local.md` globally (project overrides user). All keys
+optional:
+
+```markdown
+---
+default_mode: dev    # "dev" | "pr" — mode when you don't specify one
+dev_language: auto   # dev-report prose language: "auto" = your conversation language, or "en", "ja", "zh", …
+pr_language: auto    # same, for pr reports
+---
+```
+
+Rendering settings (output directory, theme, editor scheme, auto-open) are configured in
+`explain-in-html`'s settings file — see its README.
+
+## Install
+
+```
+/plugin marketplace add vast00/claude-plugins
+/plugin install explain-in-html@vast00-plugins
+/plugin install code-changes-report@vast00-plugins
+```
