@@ -10,7 +10,7 @@ Two modes:
 
 - **`dev`** (default) — the author's private report: absolute local editor links, commit context
   where it helps.
-- **`pr`** — shareable: personal paths scrubbed, relative links with an on-page "your repo root"
+- **`share`** — shareable: personal paths scrubbed, relative links with an on-page "your repo root"
   input box, commit-free, optional multi-language.
 
 **Requires the [`explain-in-html`](../explain-in-html/) plugin** — it owns the rendering shell
@@ -28,9 +28,9 @@ optional:
 
 ```markdown
 ---
-default_mode: dev    # "dev" | "pr" — mode when you don't specify one
+default_mode: dev    # "dev" | "share" — mode when you don't specify one
 dev_language: auto   # dev-report prose language: "auto" = your conversation language, or "en", "ja", "zh", …
-pr_language: auto    # same, for pr reports
+share_language: auto    # same, for share reports
 ---
 ```
 

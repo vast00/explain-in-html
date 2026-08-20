@@ -6,7 +6,7 @@ description: >-
   understand the change, not just see a file list. Covers the whole diff (source, tests,
   generated files), explains every changed component with the reasoning behind it, and links
   into the code. Produces a private "dev" report (links to local absolute paths) or a shareable
-  "pr" report (personal paths scrubbed, optional multi-language). The skill fixes the
+  "share" report (personal paths scrubbed, optional multi-language). The skill fixes the
   GOALS and the explanation discipline, but deliberately leaves the visual format, layout, and
   styling to your judgment — design the page that best fits the change in front of you.
   Use whenever the user wants to explain, document, summarize, walk through, or review a
@@ -43,10 +43,10 @@ language behavior of the page shell) belong to `explain-in-html` and are configu
 
 ```markdown
 ---
-default_mode: dev        # "dev" | "pr" — which mode to produce when the user doesn't say
+default_mode: dev        # "dev" | "share" — which mode to produce when the user doesn't say
 dev_language: auto       # language of dev-report prose: "auto" = the language the user is
                          # conversing in, or a fixed language ("en", "ja", "zh", …)
-pr_language: auto        # same, for pr reports (multi-language requests follow explain-in-html)
+share_language: auto        # same, for share reports (multi-language requests follow explain-in-html)
 ---
 ```
 
@@ -54,21 +54,21 @@ Every key is optional; missing file or key means the default. Never fail on abse
 
 ## Two modes — default per `default_mode` (factory default: `dev`)
 
-| | **dev** (private) | **pr** (shareable) |
+| | **dev** (private) | **share** (shareable) |
 |---|---|---|
 | Audience | the author, navigating their own change | PR reviewers / teammates |
 | Editor links | hardcoded absolute local path | relative path; the reader supplies their own repo root |
 | Commit info | your judgment — see the commit-references note below | none — commit-free |
 | Personal paths | present (it's local) | scrubbed — verify zero leaks |
-| Language | per `dev_language` (code stays verbatim) | per `pr_language`; multi-language per `explain-in-html` |
+| Language | per `dev_language` (code stays verbatim) | per `share_language`; multi-language per `explain-in-html` |
 
 **Default to the `default_mode` setting** — a dev report is the author's own report, so don't ask.
-Switch to `pr` when the user signals sharing / handoff / PR review ("shareable", "for reviewers",
+Switch to `share` when the user signals sharing / handoff / PR review ("shareable", "for reviewers",
 "no personal paths"), and produce both when they ask for one of each. Only ask if the audience is
 genuinely ambiguous. In every mode all real code, identifiers, and paths stay verbatim — the
 language settings govern prose and annotations only.
 
-**`pr` mode must include a project-path input box on the page**: the reader types their own repo
+**`share` mode must include a project-path input box on the page**: the reader types their own repo
 root, it is prepended to the relative editor links, and the links update live as they type. Keep it
 self-contained (inline JS, no server). For `dev` mode just bake in the absolute repo root.
 
@@ -195,7 +195,7 @@ These are the goals to hit. *How* you express each one in HTML is up to you.
   judgment call, not a fixed quota: in `dev` mode there are times commit annotations genuinely help
   the author — especially when *updating* an existing report after new commits land, where marking
   which parts the new commits touched lets the author see what's new since they last read it.
-  Decide based on what serves the reader in the situation. `pr` mode stays commit-free (it's
+  Decide based on what serves the reader in the situation. `share` mode stays commit-free (it's
   shared).
 
 - **Make the architecture legible with visual structure.** Use grouping, color, headings, whatever
@@ -240,10 +240,10 @@ These are the goals to hit. *How* you express each one in HTML is up to you.
   - Every file from the diff is represented (source / tests / generated). State the count.
   - Every changed *line* is present, not just every file — reconcile the code shown against the
     diff's per-file line counts.
-  - `dev`: links carry the absolute repo root. `pr`: personal paths scrubbed — grep the report for
+  - `dev`: links carry the absolute repo root. `share`: personal paths scrubbed — grep the report for
     the local username, home directory, and machine-specific path prefixes; every count must be 0 —
     links are relative, and the reader can set their own base.
-  - `pr`: no commit-specific content anywhere — a quick `grep -Ei "commit|[0-9a-f]{7,}"` over the
+  - `share`: no commit-specific content anywhere — a quick `grep -Ei "commit|[0-9a-f]{7,}"` over the
     body catches strays.
   - The code shown is faithful, and the explanation discipline held (changed lines only,
     why-first, right altitude).
