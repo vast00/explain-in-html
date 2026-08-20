@@ -43,6 +43,6 @@ Add `.claude/*.local.md` to your project's `.gitignore` — settings are persona
 ## Install
 
 ```
-/plugin marketplace add vast00/claude-plugins
-/plugin install explain-in-html@vast00-plugins
+/plugin marketplace add vast00/explain-in-html
+/plugin install explain-in-html@explain-in-html
 ```

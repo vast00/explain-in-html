@@ -40,7 +40,7 @@ Rendering settings (output directory, theme, editor scheme, auto-open) are confi
 ## Install
 
 ```
-/plugin marketplace add vast00/claude-plugins
-/plugin install explain-in-html@vast00-plugins
-/plugin install code-changes-report@vast00-plugins
+/plugin marketplace add vast00/explain-in-html
+/plugin install explain-in-html@explain-in-html
+/plugin install code-changes-report@explain-in-html
 ```

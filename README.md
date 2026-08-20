@@ -1,4 +1,4 @@
-# vast00-plugins — Claude Code plugin marketplace
+# explain-in-html — Claude Code plugin marketplace
 
 Two skills for turning Claude Code answers into rich, self-contained HTML pages:
 
@@ -10,9 +10,9 @@ Two skills for turning Claude Code answers into rich, self-contained HTML pages:
 ## Install
 
 ```
-/plugin marketplace add vast00/claude-plugins
-/plugin install explain-in-html@vast00-plugins
-/plugin install code-changes-report@vast00-plugins   # also needs explain-in-html
+/plugin marketplace add vast00/explain-in-html
+/plugin install explain-in-html@explain-in-html
+/plugin install code-changes-report@explain-in-html   # also needs explain-in-html
 ```
 
 `code-changes-report` renders through `explain-in-html` — install both if you want reports.
