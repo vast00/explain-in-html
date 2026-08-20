@@ -31,8 +31,8 @@ navigable, and a pleasure to read; beyond that, use your judgment.
 **Built on the `explain-in-html` skill — invoke it, don't re-implement it.** (It ships as the
 `explain-in-html` plugin in the same marketplace; install both.) Use `explain-in-html` for the
 rendering shell: settings resolution, where to write the file, opening it in the browser, the
-self-contained / inline-assets requirement, the theme, and the editor deep-link format. Don't
-restate that here — read and follow that skill.
+self-contained / inline-assets requirement, the theme, the editor deep-link format, and the
+Dev / Share mode semantics. Don't restate that here — read and follow that skill.
 
 ## Settings
 
@@ -44,33 +44,30 @@ language behavior of the page shell) belong to `explain-in-html` and are configu
 ```markdown
 ---
 default_mode: dev        # "dev" | "share" — which mode to produce when the user doesn't say
-dev_language: auto       # language of dev-report prose: "auto" = the language the user is
-                         # conversing in, or a fixed language ("en", "ja", "zh", …)
-share_language: auto        # same, for share reports (multi-language requests follow explain-in-html)
 ---
 ```
 
 Every key is optional; missing file or key means the default. Never fail on absent settings.
 
-## Two modes — default per `default_mode` (factory default: `dev`)
+## Two modes — Dev and Share (factory default: `dev`)
 
-| | **dev** (private) | **share** (shareable) |
+The modes are `explain-in-html`'s **Dev / Share modes** — that skill owns their shared meaning:
+language (Dev: single language per its Language rules; Share: multi-language switchable page),
+editor links (Dev: baked-in absolute local paths; Share: relative paths + the reader-supplied
+repo-root input box — don't re-implement it), and Share's no-local-traces / sandbox-survival
+requirements. This skill adds the report-specific differences:
+
+| | **Dev mode** (private) | **Share mode** (shareable) |
 |---|---|---|
 | Audience | the author, navigating their own change | PR reviewers / teammates |
-| Editor links | hardcoded absolute local path | relative path; the reader supplies their own repo root |
 | Commit info | your judgment — see the commit-references note below | none — commit-free |
 | Personal paths | present (it's local) | scrubbed — verify zero leaks |
-| Language | per `dev_language` (code stays verbatim) | per `share_language`; multi-language per `explain-in-html` |
 
 **Default to the `default_mode` setting** — a dev report is the author's own report, so don't ask.
 Switch to `share` when the user signals sharing / handoff / PR review ("shareable", "for reviewers",
 "no personal paths"), and produce both when they ask for one of each. Only ask if the audience is
-genuinely ambiguous. In every mode all real code, identifiers, and paths stay verbatim — the
-language settings govern prose and annotations only.
-
-**`share` mode must include a project-path input box on the page**: the reader types their own repo
-root, it is prepended to the relative editor links, and the links update live as they type. Keep it
-self-contained (inline JS, no server). For `dev` mode just bake in the absolute repo root.
+genuinely ambiguous. In every mode all real code, identifiers, and paths stay verbatim — language
+choices govern prose and annotations only.
 
 ## Workflow
 

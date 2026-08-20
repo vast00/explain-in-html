@@ -10,6 +10,18 @@ text document wearing CSS. Pages are fully standalone (inline CSS/JS, no externa
 never scroll horizontally, and can carry a multi-language switcher that remembers the reader's
 choice.
 
+Two modes:
+
+- **Dev mode** (default) — a page for yourself, on this machine: single language, editor
+  deep-links with absolute local paths.
+- **Share mode** — a page for anyone: multi-language switchable (your `languages` set, or the
+  languages you name), no personal paths or machine-specific values, relative file links with an
+  on-page "your repo root" input, and it survives sandboxed viewers where scripts or storage
+  can't run.
+
+An explicit request always overrides a mode's defaults (asking for a multi-language page in Dev
+mode still gets the switcher).
+
 ## Configuration
 
 Works with zero configuration. To customize, create `.claude/explain-in-html.local.md` in a
@@ -20,6 +32,7 @@ Project overrides user; unset keys fall back to defaults. All keys are optional:
 ---
 output_dir: ~/claude-html-reports   # where generated pages are written
 auto_open: true                     # open the page in the browser when done
+default_mode: dev                   # "dev" | "share" — see Two modes above
 default_language: auto              # "auto" = the language you converse in, or fixed: "en", "ja", "zh", …
 languages: ["en"]                   # language set for "multi-language page" requests, e.g. ["en", "ja", "zh"]
 theme: dark                         # "dark" | "light"
@@ -32,8 +45,9 @@ editor_link_template: ""            # for editor: custom — e.g. "myeditor://op
 |---|---|---|
 | `output_dir` | `~/claude-html-reports` | Directory the HTML files are written to |
 | `auto_open` | `true` | Open the generated page in your default browser |
-| `default_language` | `auto` | Page language when you give no signal; `auto` follows your conversation language |
-| `languages` | `["en"]` | Languages used when you ask for a multi-language / switchable page without naming them |
+| `default_mode` | `dev` | Mode when you don't specify one: `dev` (private) or `share` (shareable) |
+| `default_language` | `auto` | Dev-mode page language when you give no signal; `auto` follows your conversation language |
+| `languages` | `["en"]` | Languages of Share-mode / multi-language pages when you don't name them |
 | `theme` | `dark` | Page color scheme |
 | `editor` | `vscode` | Which editor file links open in (`none` = plain text paths) |
 | `editor_link_template` | — | Custom link template with `{path}` / `{line}` placeholders |

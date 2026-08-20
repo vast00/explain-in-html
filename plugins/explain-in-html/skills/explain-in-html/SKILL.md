@@ -22,6 +22,7 @@ Settings live in the file's YAML frontmatter:
 ---
 output_dir: ~/claude-html-reports     # where generated pages are written
 auto_open: true                        # open the page in the browser when done
+default_mode: dev                      # "dev" | "share" — see "Two modes — Dev and Share"
 default_language: auto                 # language of the page when the user gives no signal:
                                        #   "auto" = the language the user is conversing in,
                                        #   or a fixed language ("en", "ja", "zh", "de", …)
@@ -51,19 +52,41 @@ defaults — never fail because settings are missing.
    - Linux: `xdg-open <file>`
    - Windows: `start "" <file>` (or `explorer.exe <file>` from WSL)
 
+## Two modes — Dev and Share
+
+Every page is produced in one of two modes. Default to the `default_mode` setting (factory
+default: `dev`); switch when the user signals the other audience ("shareable", "for the team",
+"just for me"). An explicit user request always overrides a mode's defaults — Dev plus a request
+for a multi-language page still gets the switcher; Share plus one named language stays
+single-language (but keeps Share's link and no-leak rules).
+
+| | **Dev mode** (private, default) | **Share mode** (shareable) |
+|---|---|---|
+| Audience | the user, on this machine | anyone — teammates, a sharing service, a sandboxed viewer |
+| Language | single language per the Language rules below | multi-language switchable page: the `languages` set, or the languages the user names |
+| File links | direct editor deep-links with absolute local paths | configurable links: relative paths + an on-page base-path input the reader sets |
+| Local traces | allowed (it's local) | none — no personal paths, usernames, home directories, or machine-specific values anywhere; verify zero leaks before declaring done |
+| Environment | assumes this machine | assumes nothing: the page must survive a sandboxed viewer (e.g. an iframe) where scripts, storage APIs, or custom URL schemes may be unavailable — core content and language switching still work |
+
+**Share-mode links**: render file references as repo-relative paths, plus one input box on the
+page where the reader types their own absolute repo root; the editor deep-links are composed from
+that base and update live as the reader types. Keep it self-contained (inline JS, guarded); when
+scripts can't run, the relative path must still read as plain text so the reference stays usable.
+
 ## Language
 
 The point of this skill is a page the reader actually wants to read, so the language has to fit the reader.
 
-- **When the user gives no language signal**, follow `default_language`: with `auto`, write the
+- **In Dev mode with no language signal**, follow `default_language`: with `auto`, write the
   whole page — headings, body, captions, table labels — in the language the user has been
   conversing in; with a fixed language code, always use that language.
 - **An explicit signal always wins.** If the user names a language ("explain in English",
   "日本語で", "用中文") or writes the request in a language that clearly differs from the
   setting, produce the page in that language instead.
-- **A multi-language request means all requested languages in one switchable page.** When the
-  user asks for the page "in N languages" and names them, use those; when they just say
-  "multi-language" / "all languages", use the `languages` setting. Include the same content in
+- **A multi-language request — and Share mode by default — means all the languages in one
+  switchable page.** When the user asks for the page "in N languages" and names them, use those;
+  otherwise (Share mode, or a bare "multi-language" / "all languages" request) use the
+  `languages` setting. Include the same content in
   every language within the single HTML file, and let the reader switch with a button. Show one
   language at a time and keep the content identical across languages. Lay out the page, the
   switcher, and every element however fits the content — don't follow any fixed format. Just
@@ -102,7 +125,7 @@ Building a diagram or a mockup takes far more effort than emitting another style
 - **Everything must be readable without horizontal scrolling.** Code blocks — and especially any explanatory annotations placed inside them — must wrap long lines to the container width; the reader never drags a horizontal scrollbar to finish reading a line. The one exception is content whose meaning depends on whitespace alignment (ASCII/box-drawing diagrams, column-aligned output): wrapping would destroy it, so that content alone may scroll sideways instead.
   - The reflex that breaks this rule: styling code as `white-space: pre` + `overflow-x: auto` — the "editor look". It feels natural for code and silently reintroduces the scrollbar. However you structure a code block, everything it carries — line numbers, per-line highlighting, annotations — must survive line wrapping and still read cleanly.
   - Verify before declaring done: at a normal window width, neither the page nor any block scrolls sideways — `scrollWidth <= clientWidth` on the scrolling element and on each code block — and the longest line actually wraps. Only a declared whitespace-alignment exception may fail this check.
-- **When referencing files from the local repo, render each file path as a clickable editor link** that opens the file at a relevant line, using the scheme selected by the `editor` setting (see below). Make it visibly read as a link (not just monospace text); pick whatever styling fits the page's theme. With `editor: none`, render paths as plain monospace text instead.
+- **When referencing files from the local repo, render each file path as a clickable editor link** that opens the file at a relevant line, using the scheme selected by the `editor` setting (see below). Make it visibly read as a link (not just monospace text); pick whatever styling fits the page's theme. With `editor: none`, render paths as plain monospace text instead. In Dev mode bake in absolute local paths; in Share mode compose the link from the reader's base-path input per "Two modes — Dev and Share".
 
 ### Editor deep-link format
 

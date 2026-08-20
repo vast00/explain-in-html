@@ -6,15 +6,17 @@ change, not just sees a file list. Every changed line is shown, key files are ba
 deep-links into your editor, and annotations explain *why* a line is in the change, not what it
 does.
 
-Two modes:
+Two modes — they are [`explain-in-html`](../explain-in-html/)'s Dev / Share modes, plus
+report-specific behavior:
 
-- **`dev`** (default) — the author's private report: absolute local editor links, commit context
-  where it helps.
-- **`share`** — shareable: personal paths scrubbed, relative links with an on-page "your repo root"
-  input box, commit-free, optional multi-language.
+- **Dev mode** (default) — the author's private report: single language, absolute local editor
+  links, commit context where it helps.
+- **Share mode** — shareable: multi-language switchable page, personal paths scrubbed, relative
+  links with an on-page "your repo root" input box, commit-free.
 
 **Requires the [`explain-in-html`](../explain-in-html/) plugin** — it owns the rendering shell
-(output directory, theme, editor-link scheme, browser opening). Install both.
+(output directory, theme, editor-link scheme, browser opening, Dev/Share mode semantics,
+language behavior). Install both.
 
 This skill is manual-only (`disable-model-invocation: true`): run it by naming it or via
 `/code-changes-report`. Remove that frontmatter line in `skills/code-changes-report/SKILL.md`
@@ -29,12 +31,10 @@ optional:
 ```markdown
 ---
 default_mode: dev    # "dev" | "share" — mode when you don't specify one
-dev_language: auto   # dev-report prose language: "auto" = your conversation language, or "en", "ja", "zh", …
-share_language: auto    # same, for share reports
 ---
 ```
 
-Rendering settings (output directory, theme, editor scheme, auto-open) are configured in
+Everything else (output directory, theme, editor scheme, auto-open, languages) is configured in
 `explain-in-html`'s settings file — see its README.
 
 ## Install
