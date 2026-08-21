@@ -28,9 +28,8 @@ You decide the layout, the visual language, the components, how code is highligh
 structure or color earns its keep — designed for *this* change. Aim for a page that is legible,
 navigable, and a pleasure to read; beyond that, use your judgment.
 
-**Built on the `explain-in-html` skill — use that skill.** (Ships in the same marketplace;
-install both.) It owns the rendering shell: settings, output file, opening, self-contained
-requirement, theme, editor links, Dev / Share mode semantics.
+**How to produce the HTML page and its baseline requirements live in the `explain-in-html`
+skill — load and use that skill.**
 
 ## Settings
 
