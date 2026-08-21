@@ -174,8 +174,8 @@ These are the goals to hit. *How* you express each one in HTML is up to you.
   container whose lines are also block-level elements separated by source newlines (each line
   breaks twice — the page renders double-spaced); per-line elements plus `<br>`s (same); and the
   inverse — with block-per-line, an empty element for a deliberate blank source line collapses to
-  zero height and the blank line vanishes. When the first code block exists, verify it: exactly
-  as compact as the source, annotations touching their code.
+  zero height and the blank line vanishes. When the first code block exists, verify that it is
+  exactly as compact as the source, with annotations touching their code.
 
 - **Commit references — use judgment; don't let them take over.** The report explains the *final*
   state of the change, organized by component and architecture — as a default posture, per-line SHA
