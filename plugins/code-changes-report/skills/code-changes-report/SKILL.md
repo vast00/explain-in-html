@@ -28,11 +28,12 @@ You decide the layout, the visual language, the components, how code is highligh
 structure or color earns its keep — designed for *this* change. Aim for a page that is legible,
 navigable, and a pleasure to read; beyond that, use your judgment.
 
-**Built on the `explain-in-html` skill — invoke it, don't re-implement it.** (It ships as the
-`explain-in-html` plugin in the same marketplace; install both.) Use `explain-in-html` for the
-rendering shell: settings resolution, where to write the file, opening it in the browser, the
-self-contained / inline-assets requirement, the theme, the editor deep-link format, and the
-Dev / Share mode semantics. Don't restate that here — read and follow that skill.
+**Built on the `explain-in-html` skill — LOAD it, don't re-implement it.** (It ships as the
+`explain-in-html` plugin in the same marketplace; install both.) Invoke that skill through the
+skill mechanism so its instructions are in context, and follow it for the rendering shell:
+settings resolution, where to write the file, opening it in the browser, the self-contained /
+inline-assets requirement, the theme, the editor deep-link format, and the Dev / Share mode
+semantics. Don't restate it here, and never work from memory of it.
 
 ## Settings
 
@@ -218,9 +219,10 @@ These are the goals to hit. *How* you express each one in HTML is up to you.
 
 ## Render and verify
 
-- **Render via `explain-in-html`** — hand it your HTML; that skill owns settings resolution,
-  writing the file, the self-contained requirement, the editor-link format, and opening it. Name
-  files `<feature>-<mode>.html`.
+- **Render via `explain-in-html`** — LOAD that skill (invoke it through the skill mechanism so
+  its instructions are in context; never re-implement or paraphrase it from memory) and follow
+  it for the rendering: settings resolution, writing the file, the self-contained requirement,
+  the editor-link format, and opening it. Name files `<feature>-<mode>.html`.
 
 - **Verify before declaring done:**
   - No horizontal scrolling (per `explain-in-html`'s rule — code reports are where it breaks:
