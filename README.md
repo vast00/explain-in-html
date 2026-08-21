@@ -1,33 +1,73 @@
-# explain-in-html — Claude Code plugin marketplace
+# explain-in-html
 
-Two skills for turning Claude Code answers into rich, self-contained HTML pages:
+One Claude Code plugin, two skills for turning answers into rich, self-contained HTML pages:
 
-| Plugin | What it does |
+| Skill | What it does |
 |---|---|
-| [`explain-in-html`](plugins/explain-in-html/) | Respond with a visual HTML page (diagrams, mockups, tables, multi-language switcher) instead of terminal text, and open it in the browser. |
-| [`code-changes-report`](plugins/code-changes-report/) | Walk a reader through a branch / PR / diff as an HTML report — every file, every changed line, editor deep-links, why-first annotations. Built on `explain-in-html`. |
+| `explain-in-html` | Respond with a visual HTML page (diagrams, mockups, tables, multi-language switcher) instead of terminal text, and open it in the browser. Triggers on "explain in HTML", "show me in a page", "in html", … |
+| `code-changes-report` | Walk a reader through a branch / PR / diff as an HTML report — every file, every changed line with real source line numbers, editor deep-links, why-first annotations. Manual-only: run it by naming it. Renders through `explain-in-html`. |
 
 ## Install
 
 ```
 /plugin marketplace add vast00/explain-in-html
 /plugin install explain-in-html@explain-in-html
-/plugin install code-changes-report@explain-in-html   # also needs explain-in-html
 ```
 
-`code-changes-report` renders through `explain-in-html` — install both if you want reports.
+## Two modes
+
+- **Dev mode** (default) — a page for yourself, on this machine: single language by default,
+  editor deep-links with absolute local paths.
+- **Share mode** — a page for anyone: multi-language switchable by default (your `languages`
+  set, or the languages you name), no personal paths or machine-specific values, relative file
+  links with an on-page "your repo root" input, and it survives sandboxed viewers where scripts
+  or storage can't run.
+
+Mode and language shape are linked by default (several languages ⇒ Share, one language ⇒ Dev),
+but an explicit request wins — a shareable single-language page is fine. Each mode's link and
+no-leak rules always stay with the mode.
 
 ## Configuration
 
-Both skills work with zero configuration. To customize (output directory, language, theme,
-editor deep-link scheme, default mode), create the settings file — per project in
-`<project>/.claude/explain-in-html.local.md`, or globally in
-`~/.claude/explain-in-html.local.md` — see
-[plugins/explain-in-html/README.md](plugins/explain-in-html/README.md). One file configures
-both plugins (`code-changes-report` has no settings of its own).
+Works with zero configuration. To customize, create `.claude/explain-in-html.local.md` in a
+project (per-project settings) or `~/.claude/explain-in-html.local.md` (your global defaults).
+Project overrides user; unset keys fall back to defaults. One file configures both skills.
 
-Project-level settings override user-level; anything unset falls back to sensible defaults.
-Add `.claude/*.local.md` to your project's `.gitignore` — these files are personal.
+```markdown
+---
+output_dir: ~/explain-in-html-reports   # where generated pages are written
+auto_open: true                     # open the page in the browser when done
+default_mode: dev                   # "dev" | "share" — see Two modes above
+default_language: auto              # "auto" = the language you converse in, or fixed: "en", "ja", "zh", …
+languages: ["en"]                   # language set for multi-language pages when you don't name them
+theme: dark                         # free-form: "dark" (default), "light", or any style description ("solarized", "newspaper", …)
+editor: vscode                      # deep-link scheme: "vscode" | "vscode-insiders" | "cursor" | "windsurf" | "none" | "custom"
+editor_link_template: ""            # for editor: custom — e.g. "myeditor://open?file={path}&line={line}"
+---
+```
+
+| Key | Default | Meaning |
+|---|---|---|
+| `output_dir` | `~/explain-in-html-reports` | Directory the HTML files are written to |
+| `auto_open` | `true` | Open the generated page in your default browser |
+| `default_mode` | `dev` | Mode when you don't specify one: `dev` (private) or `share` (shareable) |
+| `default_language` | `auto` | Dev-mode page language when you give no signal; `auto` follows your conversation language |
+| `languages` | `["en"]` | Languages of Share-mode / multi-language pages when you don't name them |
+| `theme` | `dark` | Page look — `dark`, `light`, or any free-form style description |
+| `editor` | `vscode` | Which editor file links open in (`none` = plain text paths) |
+| `editor_link_template` | — | Custom link template with `{path}` / `{line}` placeholders |
+
+You don't have to edit these files by hand: ask in conversation ("default the language to
+Japanese", "以后放到 ~/reports") or run `/explain-in-html:settings` — no arguments shows the
+effective settings and their sources; arguments apply a change.
+
+Add `.claude/*.local.md` to your project's `.gitignore` — settings are personal.
+
+## Notes
+
+- `code-changes-report` is manual-only (`disable-model-invocation: true`): run it by naming it.
+  Remove that frontmatter line in `skills/code-changes-report/SKILL.md` if you want Claude to
+  trigger it on its own.
 
 ## License
 
