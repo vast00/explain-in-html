@@ -19,8 +19,9 @@ Two modes:
   on-page "your repo root" input, and it survives sandboxed viewers where scripts or storage
   can't run.
 
-An explicit request always overrides a mode's defaults (asking for a multi-language page in Dev
-mode still gets the switcher).
+Mode and language shape are bound one-to-one: a single-language page is Dev, a multi-language
+switchable page is Share. Asking for several languages selects Share mode; naming a single
+language selects Dev mode.
 
 ## Configuration
 

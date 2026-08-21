@@ -54,11 +54,19 @@ defaults — never fail because settings are missing.
 
 ## Two modes — Dev and Share
 
-Every page is produced in one of two modes. Default to the `default_mode` setting (factory
-default: `dev`); switch when the user signals the other audience ("shareable", "for the team",
-"just for me"). An explicit user request always overrides a mode's defaults — Dev plus a request
-for a multi-language page still gets the switcher; Share plus one named language stays
-single-language (but keeps Share's link and no-leak rules).
+Every page is produced in one of two modes, and the mode is bound one-to-one to the page's
+language shape: a single-language page IS Dev mode; a multi-language switchable page IS Share
+mode. Never mix the halves — there is no single-language Share page and no multi-language Dev
+page.
+
+Any of the user's signals selects the mode, whichever comes:
+
+- audience words — "shareable", "for the team", "for reviewers" ⇒ Share; "just for me",
+  "private" ⇒ Dev;
+- language shape — asking for one language ⇒ Dev; asking for several languages /
+  "multi-language" / "all languages" ⇒ Share.
+
+With no signal at all, follow `default_mode` (factory default: `dev`).
 
 | | **Dev mode** (private, default) | **Share mode** (shareable) |
 |---|---|---|
@@ -83,10 +91,10 @@ The point of this skill is a page the reader actually wants to read, so the lang
 - **An explicit signal always wins.** If the user names a language ("explain in English",
   "日本語で", "用中文") or writes the request in a language that clearly differs from the
   setting, produce the page in that language instead.
-- **A multi-language request — and Share mode by default — means all the languages in one
-  switchable page.** When the user asks for the page "in N languages" and names them, use those;
-  otherwise (Share mode, or a bare "multi-language" / "all languages" request) use the
-  `languages` setting. Include the same content in
+- **A multi-language request is Share mode, and every Share page is multi-language** (the
+  one-to-one binding in "Two modes — Dev and Share"). When the user asks for the page "in N
+  languages" and names them, use those; otherwise use the `languages` setting. Include the same
+  content in
   every language within the single HTML file, and let the reader switch with a button. Show one
   language at a time and keep the content identical across languages. Lay out the page, the
   switcher, and every element however fits the content — don't follow any fixed format. Just

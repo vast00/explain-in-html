@@ -6,7 +6,7 @@ description: >-
   understand the change, not just see a file list. Covers the whole diff (source, tests,
   generated files), explains every changed component with the reasoning behind it, and links
   into the code. Produces a private "dev" report (links to local absolute paths) or a shareable
-  "share" report (personal paths scrubbed, optional multi-language). The skill fixes the
+  "share" report (personal paths scrubbed, multi-language switchable). The skill fixes the
   GOALS and the explanation discipline, but deliberately leaves the visual format, layout, and
   styling to your judgment — design the page that best fits the change in front of you.
   Use whenever the user wants to explain, document, summarize, walk through, or review a
@@ -247,8 +247,8 @@ These are the goals to hit. *How* you express each one in HTML is up to you.
 
 ## Multi-language
 
-When the user wants multiple languages, follow the `explain-in-html` skill's language rules — that
-skill owns how languages are presented and handled. The one requirement this skill adds: across
+A multi-language request means a Share-mode report (`explain-in-html`'s one-to-one mode↔language
+binding) — follow that skill's language rules; it owns how languages are presented and handled. The one requirement this skill adds: across
 languages, all real code, file paths, and editor links stay identical — only natural-language text
 differs.
 
