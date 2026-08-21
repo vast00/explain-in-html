@@ -41,7 +41,7 @@ default_mode: dev                   # "dev" | "share" — see Two modes above
 default_language: auto              # "auto" = the language you converse in, or fixed: "en", "ja", "zh", …
 languages: ["en"]                   # language set for multi-language pages when you don't name them
 theme: dark                         # free-form: "dark" (default), "light", or any style description ("solarized", "newspaper", …)
-editor: vscode                      # deep-link scheme: "vscode" | "vscode-insiders" | "cursor" | "windsurf" | "none" | "custom"
+editor: vscode                      # deep-link scheme: "vscode" | "vscode-insiders" | "vscodium" | "cursor" | "windsurf" | "idea" | "phpstorm" | "webstorm" | "goland" | "clion" | "none" | "custom"
 editor_link_template: ""            # for editor: custom — e.g. "myeditor://open?file={path}&line={line}"
 ---
 ```

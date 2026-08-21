@@ -33,8 +33,10 @@ theme: dark                            # free-form: "dark" (default) and "light"
                                        # built-in conventions; any style description works
                                        # (e.g. "solarized", "high-contrast", "newspaper")
 editor: vscode                         # editor for file deep-links:
-                                       #   "vscode" | "vscode-insiders" | "cursor" |
-                                       #   "windsurf" | "none" | "custom"
+                                       #   "vscode" | "vscode-insiders" | "vscodium" |
+                                       #   "cursor" | "windsurf" | "idea" | "phpstorm" |
+                                       #   "webstorm" | "goland" | "clion" |
+                                       #   "none" | "custom"
 editor_link_template: ""               # only for editor: custom — a URL template with
                                        # {path} and {line} placeholders, e.g.
                                        #   "myeditor://open?file={path}&line={line}"
@@ -154,17 +156,23 @@ Building a diagram or a mockup takes far more effort than emitting another style
 
 ### Editor deep-link format
 
-The `editor` setting selects the URL scheme; all of the first four share the same shape:
+The `editor` setting selects the URL scheme. Two link shapes cover the named editors:
 
 | `editor` | Link format |
 |---|---|
 | `vscode` | `vscode://file/<absolute-path>:<line>[:<column>]` |
 | `vscode-insiders` | `vscode-insiders://file/<absolute-path>:<line>[:<column>]` |
+| `vscodium` | `vscodium://file/<absolute-path>:<line>[:<column>]` |
 | `cursor` | `cursor://file/<absolute-path>:<line>[:<column>]` |
 | `windsurf` | `windsurf://file/<absolute-path>:<line>[:<column>]` |
+| `idea` (IntelliJ IDEA) | `idea://open?file=<absolute-path>&line=<line>` |
+| `phpstorm` | `phpstorm://open?file=<absolute-path>&line=<line>` |
+| `webstorm` | `webstorm://open?file=<absolute-path>&line=<line>` |
+| `goland` | `goland://open?file=<absolute-path>&line=<line>` |
+| `clion` | `clion://open?file=<absolute-path>&line=<line>` |
 | `custom` | `editor_link_template` with `{path}` and `{line}` substituted |
 | `none` | no links — plain monospace paths |
 
-- The path goes verbatim after `://file` — on macOS/Linux the leading `/` of the absolute path becomes the second `/` after `file` (e.g. `vscode://file/Users/me/repo/src/foo.ts:42`). On Windows use the drive-letter path (`vscode://file/C:/repo/src/foo.ts:42`).
+- In the `://file/` shape the path goes verbatim after `://file` — on macOS/Linux the leading `/` of the absolute path becomes the second `/` after `file` (e.g. `vscode://file/Users/me/repo/src/foo.ts:42`). On Windows use the drive-letter path (`vscode://file/C:/repo/src/foo.ts:42`). In the JetBrains `open?file=` shape the absolute path is the `file` query value.
 - Always include a line number pointing at a meaningful location (a class, function, the relevant code section). Default to `:1` only when no specific line is more useful than the top of the file.
 - Use the project's absolute path from the current working directory — don't use relative paths or `${HOME}`/`~` shorthand; editor URL handlers won't expand them.
