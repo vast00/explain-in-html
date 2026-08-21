@@ -36,11 +36,8 @@ Dev / Share mode semantics. Don't restate that here — read and follow that ski
 
 ## Settings
 
-This skill has no settings file of its own — every setting, including `default_mode`, comes
-from `explain-in-html`'s settings (project `.claude/explain-in-html.local.md` → user
-`~/.claude/explain-in-html.local.md` → its defaults). When the user asks to change a default
-("以后默认出 share 报告"), edit that file per `explain-in-html`'s "Changing settings" rules, or
-point them at its `/explain-in-html:settings` command.
+All settings, including `default_mode`, follow `explain-in-html` — its settings file, its
+resolution order, its "Changing settings" rules.
 
 ## Two modes — Dev and Share (factory default: `dev`)
 
