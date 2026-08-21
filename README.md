@@ -20,11 +20,11 @@ Two skills for turning Claude Code answers into rich, self-contained HTML pages:
 ## Configuration
 
 Both skills work with zero configuration. To customize (output directory, language, theme,
-editor deep-link scheme, report mode), create a settings file — per project in
-`<project>/.claude/`, or globally in `~/.claude/`:
-
-- `.claude/explain-in-html.local.md` — see [plugins/explain-in-html/README.md](plugins/explain-in-html/README.md)
-- `.claude/code-changes-report.local.md` — see [plugins/code-changes-report/README.md](plugins/code-changes-report/README.md)
+editor deep-link scheme, default mode), create the settings file — per project in
+`<project>/.claude/explain-in-html.local.md`, or globally in
+`~/.claude/explain-in-html.local.md` — see
+[plugins/explain-in-html/README.md](plugins/explain-in-html/README.md). One file configures
+both plugins (`code-changes-report` has no settings of its own).
 
 Project-level settings override user-level; anything unset falls back to sensible defaults.
 Add `.claude/*.local.md` to your project's `.gitignore` — these files are personal.

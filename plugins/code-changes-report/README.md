@@ -24,21 +24,9 @@ if you want Claude to trigger it on its own.
 
 ## Configuration
 
-Works with zero configuration. To customize, create `.claude/code-changes-report.local.md` in a
-project or `~/.claude/code-changes-report.local.md` globally (project overrides user). All keys
-optional:
-
-```markdown
----
-default_mode: dev    # "dev" | "share" — mode when you don't specify one
----
-```
-
-Everything else (output directory, theme, editor scheme, auto-open, languages) is configured in
-`explain-in-html`'s settings file — see its README.
-
-You don't have to edit these files by hand: ask in conversation ("default to share reports") or
-run `/code-changes-report:settings` to view or change them.
+This plugin has no settings of its own — everything, including the default report mode
+(`default_mode`), lives in `explain-in-html`'s settings file. See that plugin's README, ask in
+conversation ("default to share reports"), or run `/explain-in-html:settings`.
 
 ## Install
 

@@ -36,23 +36,11 @@ Dev / Share mode semantics. Don't restate that here — read and follow that ski
 
 ## Settings
 
-Resolve settings in this order (first match wins per key): project
-`.claude/code-changes-report.local.md` → user `~/.claude/code-changes-report.local.md` → the
-defaults below. Rendering-level settings (output directory, theme, editor scheme, auto-open,
-language behavior of the page shell) belong to `explain-in-html` and are configured there.
-
-```markdown
----
-default_mode: dev        # "dev" | "share" — which mode to produce when the user doesn't say
----
-```
-
-Every key is optional; missing file or key means the default. Never fail on absent settings.
-
-When the user asks to change a default — in natural language ("以后默认出 share 报告") or via the
-`/code-changes-report:settings` command — edit the settings file for them per `explain-in-html`'s
-"Changing settings" rules (user file by default, project file when project-specific, touch only
-the relevant keys); a rendering-level change goes to `explain-in-html`'s settings file instead.
+This skill has no settings file of its own — every setting, including `default_mode`, comes
+from `explain-in-html`'s settings (project `.claude/explain-in-html.local.md` → user
+`~/.claude/explain-in-html.local.md` → its defaults). When the user asks to change a default
+("以后默认出 share 报告"), edit that file per `explain-in-html`'s "Changing settings" rules, or
+point them at its `/explain-in-html:settings` command.
 
 ## Two modes — Dev and Share (factory default: `dev`)
 
@@ -69,7 +57,8 @@ the report-specific differences:
 | Commit info | your judgment — see the commit-references note below | none — commit-free |
 | Personal paths | present (it's local) | scrubbed — verify zero leaks |
 
-**Default to the `default_mode` setting** — a dev report is the author's own report, so don't ask.
+**Default to `explain-in-html`'s `default_mode` setting** — a dev report is the author's own
+report, so don't ask.
 Switch to `share` when the user signals sharing / handoff / PR review ("shareable", "for reviewers",
 "no personal paths"), and produce both when they ask for one of each. Only ask if the audience is
 genuinely ambiguous. In every mode all real code, identifiers, and paths stay verbatim — language
