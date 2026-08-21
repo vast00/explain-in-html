@@ -1,6 +1,6 @@
 ---
 name: explain-in-html
-description: Respond with a rich HTML page instead of plain text, then open it in the browser. Use this skill whenever the user asks to "explain in HTML", "respond in HTML", "show me in a page", "make an HTML for this", "in html", or wants any response rendered as a visual HTML page. Works for any content — explanations, summaries, comparisons, research findings, code walkthroughs, lists, or any information that benefits from richer formatting than terminal text.
+description: Respond with a rich HTML page instead of plain text, then open it in the browser. Use this skill whenever the user asks to "explain in HTML", "respond in HTML", "show me in a page", "make an HTML for this", "in html", or wants any response rendered as a visual HTML page. Works for any content — explanations, summaries, comparisons, research findings, code walkthroughs, lists, or any information that benefits from richer formatting than terminal text. Also use it when the user wants to view or change this skill's settings (output directory, default mode, languages, theme, editor links).
 ---
 
 # Respond in HTML
@@ -44,13 +44,12 @@ editor_link_template: ""               # only for editor: custom — a URL templ
 Every key is optional; an absent key means its default. If neither file exists, use all
 defaults — never fail because settings are missing.
 
-### Changing settings
+### Viewing and changing settings
 
-The user changes these settings in conversation or via the `/explain-in-html:settings` command —
-never send them off to edit files by hand. When they ask to change a default in natural
-language ("from now on default to Chinese", "以后报告放到 ~/reports"), apply it by following
-the rules in this plugin's settings command (`commands/settings.md`, next to this skill) —
-level selection, value validation, only-changed-keys edits, and confirmation all live there,
+The user views and changes these settings in conversation — never send them off to edit files
+by hand. When they ask what the current settings are, or to change a default ("from now on
+default to Chinese", "以后报告放到 ~/reports"), read and follow `references/settings.md` in
+this skill's directory — viewing, level selection, value validation, and edit rules live there,
 and only there. A one-off request ("this time in English") is not a settings change — apply it
 to the current page only.
 

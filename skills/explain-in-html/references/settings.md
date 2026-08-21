@@ -1,21 +1,14 @@
----
-description: View or change explain-in-html settings (output dir, mode, languages, theme, editor links)
-argument-hint: [key value, or a natural-language change]
----
+# Viewing and changing settings
 
-# explain-in-html settings
+The keys, their defaults, and the resolution order (project file → user file → defaults) are
+defined in SKILL.md's Settings section — this file only defines how to view and change them.
 
-Manage the settings defined by the `explain-in-html` skill. Read that skill's Settings section
-first — it defines the key list, the defaults, and the resolution order (project
-`.claude/explain-in-html.local.md` → user `~/.claude/explain-in-html.local.md` → defaults).
+**Viewing** (the user asks what the current settings are): show every key with its effective
+value and where that value comes from (project file / user file / default). Then ask whether
+they want to change anything.
 
-**No arguments**: show the current effective settings — every key with its effective value and
-where that value comes from (project file / user file / default). Then ask whether the user
-wants to change anything.
-
-**With arguments** (`$ARGUMENTS`): interpret them as a change request — either `key value` pairs
-or a natural-language description ("default language to Chinese", "reports under ~/reports",
-"链接改用 cursor"). Then:
+**Changing** (the user asks for a change — `key value` pairs or natural language, e.g. "default
+language to Chinese", "以后报告放到 ~/reports", "链接改用 cursor"):
 
 1. Map the request onto the known keys; for an unknown key, refuse and list the valid keys.
    Validate values the same way, at write time — never write a value that will misbehave later:
@@ -35,6 +28,3 @@ or a natural-language description ("default language to Chinese", "reports under
    values override skill defaults forever, so copied defaults would freeze and shadow future
    ones); preserve every other key and any markdown body.
 4. Confirm each changed key: new value, which file, and its effective result.
-
-These rules are the single source for settings changes — conversational changes (the skill's
-"Changing settings" section) follow this file too.
