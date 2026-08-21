@@ -29,7 +29,9 @@ default_language: auto                 # language of the page when the user give
 languages: ["en"]                      # the language set used when the user asks for a
                                        # multi-language / switchable page without naming
                                        # the languages (e.g. ["en", "ja", "zh"])
-theme: dark                            # "dark" | "light"
+theme: dark                            # free-form: "dark" (default) and "light" are the
+                                       # built-in conventions; any style description works
+                                       # (e.g. "solarized", "high-contrast", "newspaper")
 editor: vscode                         # editor for file deep-links:
                                        #   "vscode" | "vscode-insiders" | "cursor" |
                                        #   "windsurf" | "none" | "custom"
@@ -146,7 +148,7 @@ Building a diagram or a mockup takes far more effort than emitting another style
 ## Rules
 
 - All CSS must be inline in the HTML file — no external dependencies
-- Follow the `theme` setting: `dark` = dark background, light text; `light` = light background, dark text
+- Follow the `theme` setting — it is free-form: `dark` (the default) = dark background, light text; `light` = light background, dark text; any other value is a style description — interpret it and design the page's colors and feel accordingly, keeping the page readable and self-contained
 - Pick the right visual element for each piece of content (see "Show it, don't just write it" above): diagrams for structure, rendered mockups for UI, tables for cross-referenced facts, charts for quantities, code snippets for code, prose for narrative
 - The file must be fully standalone and readable in any browser
 - **Everything must be readable without horizontal scrolling.** Code blocks — and especially any explanatory annotations placed inside them — must wrap long lines to the container width; the reader never drags a horizontal scrollbar to finish reading a line. The one exception is content whose meaning depends on whitespace alignment (ASCII/box-drawing diagrams, column-aligned output): wrapping would destroy it, so that content alone may scroll sideways instead.

@@ -36,7 +36,7 @@ auto_open: true                     # open the page in the browser when done
 default_mode: dev                   # "dev" | "share" — see Two modes above
 default_language: auto              # "auto" = the language you converse in, or fixed: "en", "ja", "zh", …
 languages: ["en"]                   # language set for "multi-language page" requests, e.g. ["en", "ja", "zh"]
-theme: dark                         # "dark" | "light"
+theme: dark                         # free-form: "dark" (default), "light", or any style description ("solarized", "newspaper", …)
 editor: vscode                      # deep-link scheme: "vscode" | "vscode-insiders" | "cursor" | "windsurf" | "none" | "custom"
 editor_link_template: ""            # for editor: custom — e.g. "myeditor://open?file={path}&line={line}"
 ---
@@ -49,7 +49,7 @@ editor_link_template: ""            # for editor: custom — e.g. "myeditor://op
 | `default_mode` | `dev` | Mode when you don't specify one: `dev` (private) or `share` (shareable) |
 | `default_language` | `auto` | Dev-mode page language when you give no signal; `auto` follows your conversation language |
 | `languages` | `["en"]` | Languages of Share-mode / multi-language pages when you don't name them |
-| `theme` | `dark` | Page color scheme |
+| `theme` | `dark` | Page look — `dark`, `light`, or any free-form style description |
 | `editor` | `vscode` | Which editor file links open in (`none` = plain text paths) |
 | `editor_link_template` | — | Custom link template with `{path}` / `{line}` placeholders |
 
