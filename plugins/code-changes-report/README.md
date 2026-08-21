@@ -37,6 +37,9 @@ default_mode: dev    # "dev" | "share" — mode when you don't specify one
 Everything else (output directory, theme, editor scheme, auto-open, languages) is configured in
 `explain-in-html`'s settings file — see its README.
 
+You don't have to edit these files by hand: ask in conversation ("default to share reports") or
+run `/code-changes-report:settings` to view or change them.
+
 ## Install
 
 ```

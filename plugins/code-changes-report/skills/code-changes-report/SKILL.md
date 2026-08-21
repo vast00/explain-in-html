@@ -49,6 +49,11 @@ default_mode: dev        # "dev" | "share" — which mode to produce when the us
 
 Every key is optional; missing file or key means the default. Never fail on absent settings.
 
+When the user asks to change a default — in natural language ("以后默认出 share 报告") or via the
+`/code-changes-report:settings` command — edit the settings file for them per `explain-in-html`'s
+"Changing settings" rules (user file by default, project file when project-specific, touch only
+the relevant keys); a rendering-level change goes to `explain-in-html`'s settings file instead.
+
 ## Two modes — Dev and Share (factory default: `dev`)
 
 The modes are `explain-in-html`'s **Dev / Share modes** — that skill owns their shared meaning:

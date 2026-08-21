@@ -42,6 +42,16 @@ editor_link_template: ""               # only for editor: custom — a URL templ
 Every key is optional; an absent key means its default. If neither file exists, use all
 defaults — never fail because settings are missing.
 
+### Changing settings
+
+The user changes these settings in conversation — never send them off to edit files by hand.
+When they ask to change a default — in natural language ("from now on default to Chinese",
+"以后报告放到 ~/reports"), or via the `/explain-in-html:settings` command — treat it as a
+settings edit: update the settings file (user file by default; the project file only when the
+change is clearly for this project), touching only the relevant keys and preserving the rest of
+the file, then confirm the new value and which file it landed in. A one-off request ("this time
+in English") is not a settings change — apply it to the current page only.
+
 ## Workflow
 
 1. Resolve settings (above). Expand `~` in `output_dir` yourself before using it.
