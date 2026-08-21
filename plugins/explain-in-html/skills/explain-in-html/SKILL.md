@@ -20,7 +20,7 @@ Settings live in the file's YAML frontmatter:
 
 ```markdown
 ---
-output_dir: ~/claude-html-reports     # where generated pages are written
+output_dir: ~/explain-in-html-reports     # where generated pages are written
 auto_open: true                        # open the page in the browser when done
 default_mode: dev                      # "dev" | "share" — see "Two modes — Dev and Share"
 default_language: auto                 # language of the page when the user gives no signal:

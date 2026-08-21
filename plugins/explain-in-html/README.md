@@ -31,7 +31,7 @@ Project overrides user; unset keys fall back to defaults. All keys are optional:
 
 ```markdown
 ---
-output_dir: ~/claude-html-reports   # where generated pages are written
+output_dir: ~/explain-in-html-reports   # where generated pages are written
 auto_open: true                     # open the page in the browser when done
 default_mode: dev                   # "dev" | "share" — see Two modes above
 default_language: auto              # "auto" = the language you converse in, or fixed: "en", "ja", "zh", …
@@ -44,7 +44,7 @@ editor_link_template: ""            # for editor: custom — e.g. "myeditor://op
 
 | Key | Default | Meaning |
 |---|---|---|
-| `output_dir` | `~/claude-html-reports` | Directory the HTML files are written to |
+| `output_dir` | `~/explain-in-html-reports` | Directory the HTML files are written to |
 | `auto_open` | `true` | Open the generated page in your default browser |
 | `default_mode` | `dev` | Mode when you don't specify one: `dev` (private) or `share` (shareable) |
 | `default_language` | `auto` | Dev-mode page language when you give no signal; `auto` follows your conversation language |
