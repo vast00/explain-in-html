@@ -36,12 +36,12 @@ language to Chinese", "以后报告放到 ~/reports", "链接改用 cursor"):
      ("日语" → `ja`); if no code can be determined, ask the user instead of guessing.
    - free-form keys (`theme`, `output_dir`, `editor_link_template`): any non-empty value is
      acceptable; no domain check.
-2. Pick the level: the user file `~/.claude/explain-in-html.local.md` by default; the project
-   file `.claude/explain-in-html.local.md` only when the user says the change is for this
+2. Pick the level: the user file `~/.explain-in-html/config.yaml` by default; the project
+   file `.explain-in-html/config.local.yaml` only when the user says the change is for this
    project. If the project file already overrides a key being changed at user level, point that
    out — the project value would keep winning there.
-3. Edit only the requested keys in the file's YAML frontmatter: if the file doesn't exist,
-   create it containing only the changed keys — never snapshot the defaults into it (written
+3. Edit only the requested keys: if the file doesn't exist, create it (and its directory)
+   containing only the changed keys — never snapshot the defaults into it (written
    values override skill defaults forever, so copied defaults would freeze and shadow future
-   ones); preserve every other key and any markdown body.
+   ones); preserve every other key and any comments.
 4. Confirm each changed key: new value, which file, and its effective result.

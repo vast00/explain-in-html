@@ -1,0 +1,6 @@
+{
+  "name": "explain-in-html",
+  "description": "Respond with rich, self-contained HTML pages instead of plain text, plus an HTML code-changes report skill.",
+  "version": "1.0.0",
+  "contextFileName": "GEMINI.md"
+}

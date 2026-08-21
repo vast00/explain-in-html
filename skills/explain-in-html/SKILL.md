@@ -12,15 +12,14 @@ Render the response as a self-contained HTML file and open it in the browser.
 This skill is configurable. Before generating the page, resolve settings in this order
 (first match wins per key):
 
-1. Project settings: `.claude/explain-in-html.local.md` in the current project root
-2. User settings: `~/.claude/explain-in-html.local.md`
+1. Project settings: `.explain-in-html/config.local.yaml` in the current project root
+2. User settings: `~/.explain-in-html/config.yaml`
 3. The defaults below
 
-Settings live in the file's YAML frontmatter:
+A settings file is plain YAML:
 
-```markdown
----
-output_dir: ~/explain-in-html-reports     # where generated pages are written
+```yaml
+output_dir: ~/.explain-in-html/reports # where generated pages are written
 auto_open: true                        # open the page in the browser when done
 default_mode: dev                      # "dev" | "share" — see "Two modes — Dev and Share"
 default_language: auto                 # language of the page when the user gives no signal:
@@ -40,7 +39,6 @@ editor: vscode                         # editor for file deep-links:
 editor_link_template: ""               # only for editor: custom — a URL template with
                                        # {path} and {line} placeholders, e.g.
                                        #   "myeditor://open?file={path}&line={line}"
----
 ```
 
 Every key is optional; an absent key means its default. If neither file exists, use all
