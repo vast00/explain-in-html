@@ -53,7 +53,12 @@ settings edit: update the settings file (user file by default; the project file 
 change is clearly for this project), touching only the relevant keys and preserving the rest of
 the file, then confirm the new value and which file it landed in. When the file doesn't exist
 yet, create it with only the changed keys — never snapshot the defaults into it (written values
-override skill defaults forever, so copied defaults would freeze and shadow future ones). A
+override skill defaults forever, so copied defaults would freeze and shadow future ones).
+Validate values at write time — never write a value that will misbehave later: enum keys
+(`default_mode`, `editor`, `auto_open`) only accept their documented values (refuse others and
+list them; normalize obvious spellings like `yes` → `true`); language names map to standard
+codes ("日语" → `ja`, ask when unmappable); free-form keys (`theme`, `output_dir`,
+`editor_link_template`) take any non-empty value. A
 one-off request ("this time in English") is not a settings change — apply it to the current
 page only.
 

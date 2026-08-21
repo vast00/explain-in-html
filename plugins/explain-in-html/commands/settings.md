@@ -18,6 +18,14 @@ or a natural-language description ("default language to Chinese", "reports under
 "链接改用 cursor"). Then:
 
 1. Map the request onto the known keys; for an unknown key, refuse and list the valid keys.
+   Validate values the same way, at write time — never write a value that will misbehave later:
+   - enum keys (`default_mode`, `editor`, `auto_open`): refuse anything outside the documented
+     values and list them (e.g. `default_mode prod` → refuse, list `dev | share`);
+     normalize obvious spellings (`yes`/`no` → `true`/`false`) rather than refusing them.
+   - language keys (`default_language`, `languages`): map language names to standard codes
+     ("日语" → `ja`); if no code can be determined, ask the user instead of guessing.
+   - free-form keys (`theme`, `output_dir`, `editor_link_template`): any non-empty value is
+     acceptable; no domain check.
 2. Pick the level: the user file `~/.claude/explain-in-html.local.md` by default; the project
    file `.claude/explain-in-html.local.md` only when the user says the change is for this
    project. If the project file already overrides a key being changed at user level, point that
