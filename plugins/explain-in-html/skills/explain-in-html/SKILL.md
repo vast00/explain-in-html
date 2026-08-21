@@ -101,9 +101,10 @@ The point of this skill is a page the reader actually wants to read, so the lang
 - **In Dev mode with no language signal**, follow `default_language`: with `auto`, write the
   whole page — headings, body, captions, table labels — in the language the user has been
   conversing in; with a fixed language code, always use that language.
-- **An explicit signal always wins.** If the user names a language ("explain in English",
-  "日本語で", "用中文") or writes the request in a language that clearly differs from the
-  setting, produce the page in that language instead.
+- **Naming a language always wins.** If the user names a language ("explain in English",
+  "日本語で", "用中文"), produce the page in that language instead. With `default_language:
+  auto` the conversing language is itself the signal; with a fixed code, the fixed code wins
+  over the conversing language — only naming a language overrides it.
 - **A multi-language request defaults to Share mode, and a Share page is multi-language by
   default** (the mode↔language defaults in "Two modes — Dev and Share"; the user's explicit
   specification overrides either side). When the page is multi-language: if the user asks for
@@ -116,6 +117,7 @@ The point of this skill is a page the reader actually wants to read, so the lang
   - **Always reachable** — the language buttons stay visible no matter how far the reader scrolls, so they can switch at any point.
   - **Switching never moves anything** — changing language must not shift the layout or scroll position. The reader stays looking at the exact same place, only the words change, even when one language's text is longer or shorter than another's. (Keeping each text's variants in the same place and revealing only the active one is what gives this; how you do it is up to you.)
   - **Remembers the choice** — once the reader picks a language, the page keeps showing it on refresh, on reopen, and even if the file is later regenerated. Persist the choice in three places and resolve it on load in this order: **URL anchor (`#lang=…`, so it's bookmarkable/shareable) → `localStorage` (key `explain_html_lang`) → cookie (`explain_html_lang`, ~1-year expiry) → the first language in the page's language list.** On every switch, write the choice to all three. Fall back to the page's first language when none is present or the stored value isn't one of this page's languages.
+  - **In-page anchors must not destroy the language hash** — TOC and section links share the URL fragment with `#lang=…`: when scripts are available, intercept anchor clicks and scroll programmatically (or write a combined hash the resolver accepts, e.g. `#lang=ja&sec=…`); without scripts there is nothing to preserve — hash persistence is itself a script enhancement.
   - **Switching runs on CSS alone** — switching is core function, not an enhancement: implement it in pure CSS so it keeps working even when no script can run at all.
   - **JavaScript only enhances, and every enhancement fails safely** — scripts only add extras on top (persisting the choice, restoring it, deep-linking); guard every access individually so an unavailable or throwing capability degrades silently on its own, never taking down switching or the rest of the page.
 - Code, identifiers, file paths, and API names stay as-is in any language — only translate the prose around them.
