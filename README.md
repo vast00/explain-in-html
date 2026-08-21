@@ -48,8 +48,8 @@ The paths are runtime-neutral — the same files work in every agent runtime.
 output_dir: ~/.explain-in-html/reports  # where generated pages are written
 auto_open: true                     # open the page in the browser when done
 default_mode: dev                   # "dev" | "share" — see Two modes above
-default_language: auto              # "auto" = the language you converse in, or fixed: "en", "ja", "zh", …
-languages: ["en"]                   # language set for multi-language pages when you don't name them
+default_language: auto              # "auto" = the language you converse in, or a fixed tag: "en", "ja", "zh-Hans", …
+languages: auto                     # multi-language page set when you don't name one: "auto" = your conversing language + "en", or an explicit list ["en", "ja", …]
 theme: dark                         # free-form: "dark" (default), "light", or any style description ("solarized", "newspaper", …)
 editor: vscode                      # deep-link scheme: "vscode" | "vscode-insiders" | "vscodium" | "cursor" | "windsurf" | "idea" | "phpstorm" | "webstorm" | "goland" | "clion" | "none" | "custom"
 editor_link_template: ""            # for editor: custom — e.g. "myeditor://open?file={path}&line={line}"
@@ -61,13 +61,13 @@ editor_link_template: ""            # for editor: custom — e.g. "myeditor://op
 | `auto_open` | `true` | Open the generated page in your default browser |
 | `default_mode` | `dev` | Mode when you don't specify one: `dev` (private) or `share` (shareable) |
 | `default_language` | `auto` | Dev-mode page language when you give no signal; `auto` follows your conversation language |
-| `languages` | `["en"]` | Languages of Share-mode / multi-language pages when you don't name them |
+| `languages` | `auto` | Languages of Share-mode / multi-language pages when you don't name them: your conversing language + `en`, or an explicit list |
 | `theme` | `dark` | Page look — `dark`, `light`, or any free-form style description |
 | `editor` | `vscode` | Which editor file links open in (`none` = plain text paths) |
 | `editor_link_template` | — | Custom link template with `{path}` / `{line}` placeholders |
 
 You don't have to edit these files by hand — settings management is part of the skill itself,
-with three entry points:
+with two entry points:
 
 - **Natural language** — in plain conversation, or invoking the skill
   (`/explain-in-html put reports in ~/reports from now on`): "show my explain-in-html settings" lists every

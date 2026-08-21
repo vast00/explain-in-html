@@ -32,8 +32,12 @@ language to Chinese", "以后报告放到 ~/reports", "链接改用 cursor"):
    - enum keys (`default_mode`, `editor`, `auto_open`): refuse anything outside the documented
      values and list them (e.g. `default_mode prod` → refuse, list `dev | share`);
      normalize obvious spellings (`yes`/`no` → `true`/`false`) rather than refusing them.
-   - language keys (`default_language`, `languages`): map language names to standard codes
-     ("日语" → `ja`); if no code can be determined, ask the user instead of guessing.
+   - language keys (`default_language`, `languages`): `auto` is a valid value for both;
+     otherwise map language names to BCP 47 tags in their minimal form — the primary
+     language subtag alone ("日语" → `ja`, "English" → `en`), adding a script subtag only
+     when the writing system needs distinguishing; when that is ambiguous ("中文" →
+     `zh-Hans` or `zh-Hant`?) or no tag can be determined, ask the user instead of
+     guessing.
    - free-form keys (`theme`, `output_dir`, `editor_link_template`): any non-empty value is
      acceptable; no domain check.
 2. Pick the level: the user file `~/.explain-in-html/config.yaml` by default; the project

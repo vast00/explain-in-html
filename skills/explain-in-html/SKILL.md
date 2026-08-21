@@ -24,10 +24,16 @@ auto_open: true                        # open the page in the browser when done
 default_mode: dev                      # "dev" | "share" — see "Two modes — Dev and Share"
 default_language: auto                 # language of the page when the user gives no signal:
                                        #   "auto" = the language the user is conversing in,
-                                       #   or a fixed language ("en", "ja", "zh", "de", …)
-languages: ["en"]                      # the language set used when the user asks for a
+                                       #   or a fixed BCP 47 language tag — primary
+                                       #   language subtag, plus a script subtag only
+                                       #   when the writing system needs distinguishing
+                                       #   ("en", "ja", "zh-Hans", "zh-Hant", …)
+languages: auto                        # the language set used when the user asks for a
                                        # multi-language / switchable page without naming
-                                       # the languages (e.g. ["en", "ja", "zh"])
+                                       # the languages: "auto" = the language the user is
+                                       # conversing in plus "en" (deduped — just "en"
+                                       # when conversing in English), or an explicit
+                                       # list (e.g. ["en", "ja", "zh-Hans"])
 theme: dark                            # free-form: "dark" (default) and "light" are the
                                        # built-in conventions; any style description works
                                        # (e.g. "solarized", "high-contrast", "newspaper")
