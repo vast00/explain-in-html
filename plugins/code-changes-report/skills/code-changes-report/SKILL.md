@@ -232,8 +232,12 @@ These are the goals to hit. *How* you express each one in HTML is up to you.
   - `dev`: links carry the absolute repo root. `share`: personal paths scrubbed — grep the report for
     the local username, home directory, and machine-specific path prefixes; every count must be 0 —
     links are relative, and the reader can set their own base.
-  - `share`: no commit-specific content anywhere — a quick `grep -Ei "commit|[0-9a-f]{7,}"` over the
-    body catches strays.
+  - `share`: the report's own prose, structure, and navigation stay commit-free. Run
+    `grep -Ei "commit|[0-9a-f]{7,}"` as a strays detector and judge every hit: a hit inside
+    verbatim quoted source is always acceptable — faithfulness wins, whatever the content. A
+    commit reference the report itself added — prose mentions, SHA labels, commit-ordered
+    sections — is a stray: remove it. The branch's own commit SHAs are the likeliest strays to
+    look for.
   - The code shown is faithful, and the explanation discipline held (changed lines only,
     why-first, right altitude).
 
