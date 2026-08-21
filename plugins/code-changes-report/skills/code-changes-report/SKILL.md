@@ -214,23 +214,25 @@ These are the goals to hit. *How* you express each one in HTML is up to you.
 
 - **Render via `explain-in-html`** — use that skill.
 
-- **Verify before declaring done:**
-  - No horizontal scrolling (per `explain-in-html`'s rule — code reports are where it breaks:
-    long source lines plus line numbers, diff emphasis, and annotations). Check that the *widest
-    changed line* in the report wraps in place with all of those still reading cleanly.
-  - Every file from the diff is represented (source / tests / generated). State the count.
-  - Every changed *line* is present, not just every file — reconcile the code shown against the
-    diff's per-file line counts.
-  - `dev`: links carry the absolute repo root. `share`: personal paths scrubbed — grep the report for
-    the local username, home directory, and machine-specific path prefixes; every count must be 0 —
-    links are relative, and the reader can set their own base.
-  - `share`: the report's own prose, structure, and navigation stay commit-free. Run
+- **Verify before declaring done** (each item tagged with the mode it applies to):
+  - (both) No horizontal scrolling (per `explain-in-html`'s rule — code reports are where it
+    breaks: long source lines plus line numbers, diff emphasis, and annotations). Check that
+    the *widest changed line* in the report wraps in place with all of those still reading
+    cleanly.
+  - (both) Every file from the diff is represented (source / tests / generated). State the count.
+  - (both) Every changed *line* is present, not just every file — reconcile the code shown
+    against the diff's per-file line counts.
+  - (dev) Links carry the absolute repo root.
+  - (share) Personal paths scrubbed — grep the report for the local username, home directory,
+    and machine-specific path prefixes; every count must be 0 — links are relative, and the
+    reader can set their own base.
+  - (share) The report's own prose, structure, and navigation stay commit-free. Run
     `grep -Ei "commit|[0-9a-f]{7,}"` as a strays detector and judge every hit: a hit inside
     verbatim quoted source is always acceptable — faithfulness wins, whatever the content. A
     commit reference the report itself added — prose mentions, SHA labels, commit-ordered
     sections — is a stray: remove it. The branch's own commit SHAs are the likeliest strays to
     look for.
-  - The code shown is faithful, and the explanation discipline held (changed lines only,
+  - (both) The code shown is faithful, and the explanation discipline held (changed lines only,
     why-first, right altitude).
 
 ## Multi-language
