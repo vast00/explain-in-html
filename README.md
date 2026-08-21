@@ -57,9 +57,17 @@ editor_link_template: ""            # for editor: custom — e.g. "myeditor://op
 | `editor` | `vscode` | Which editor file links open in (`none` = plain text paths) |
 | `editor_link_template` | — | Custom link template with `{path}` / `{line}` placeholders |
 
-You don't have to edit these files by hand: just ask — "show my explain-in-html settings"
-lists every key with its effective value and source; "default the language to Japanese" /
-"以后放到 ~/reports" applies a change. Settings management is part of the skill itself.
+You don't have to edit these files by hand — settings management is part of the skill itself,
+reachable two ways:
+
+- **Natural language, in conversation**: "show my explain-in-html settings" lists every key
+  with its effective value and where it comes from (project file / user file / default);
+  "default the language to Japanese" changes your user-level default; "use the light theme in
+  this project" writes the project file instead. A one-off request ("this time in English")
+  applies to the current page only and is never saved.
+- **Invoking the skill directly**: type `/explain-in-html` with the request as its argument —
+  e.g. `/explain-in-html show settings`, `/explain-in-html default_language ja`,
+  `/explain-in-html 以后报告放到 ~/reports`.
 
 Add `.claude/*.local.md` to your project's `.gitignore` — settings are personal.
 
