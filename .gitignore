@@ -1,0 +1,10 @@
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor state
+.idea/
+.vscode/
+
+# Personal plugin settings (never commit — they are per-user)
+.claude/*.local.md
