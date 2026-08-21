@@ -53,10 +53,9 @@ hand. Three entry points, all defined in `references/settings.md` in this skill'
 (the structured `settings` option grammar, level selection, value validation, and edit rules
 live there, and only there):
 
-1. natural language in plain conversation ("from now on default to Chinese", "以后报告放到
-   ~/reports") — no skill invocation needed;
-2. natural language as the skill's invocation argument;
-3. the structured `settings` option as the invocation argument (`settings`,
+1. natural language — in plain conversation (no invocation needed) or as the skill's
+   invocation argument ("from now on default to Chinese", "以后报告放到 ~/reports");
+2. the structured `settings` option as the invocation argument (`settings`,
    `settings <key> <value>`, `settings unset <key>`, `--project`).
 
 A one-off request ("this time in English") is not a settings change — apply it to the current
