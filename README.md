@@ -5,7 +5,7 @@ One Claude Code plugin, two skills for turning answers into rich, self-contained
 | Skill | What it does |
 |---|---|
 | `explain-in-html` | Respond with a visual HTML page (diagrams, mockups, tables, multi-language switcher) instead of terminal text, and open it in the browser. Triggers on "explain in HTML", "show me in a page", "in html", … |
-| `code-changes-report` | Walk a reader through a branch / PR / diff as an HTML report — every file, every changed line with real source line numbers, editor deep-links, why-first annotations. Manual-only: run it by naming it. Renders through `explain-in-html`. |
+| `code-changes-report` | Walk a reader through a branch / PR / diff as an HTML report — every file, every changed line with real source line numbers, editor deep-links, why-first annotations. Triggers only when the subject is an actual code change. Renders through `explain-in-html`. |
 
 ## Install
 
@@ -62,12 +62,6 @@ lists every key with its effective value and source; "default the language to Ja
 "以后放到 ~/reports" applies a change. Settings management is part of the skill itself.
 
 Add `.claude/*.local.md` to your project's `.gitignore` — settings are personal.
-
-## Notes
-
-- `code-changes-report` is manual-only (`disable-model-invocation: true`): run it by naming it.
-  Remove that frontmatter line in `skills/code-changes-report/SKILL.md` if you want Claude to
-  trigger it on its own.
 
 ## License
 

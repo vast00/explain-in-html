@@ -9,10 +9,10 @@ description: >-
   "share" report (personal paths scrubbed, multi-language switchable). The skill fixes the
   GOALS and the explanation discipline, but deliberately leaves the visual format, layout, and
   styling to your judgment — design the page that best fits the change in front of you.
-  Use whenever the user wants to explain, document, summarize, walk through, or review a
-  PR / branch / diff / set of changes as an HTML page. Manual-only: run it explicitly via the
-  /code-changes-report command (or by naming the skill).
-disable-model-invocation: true
+  Use it whenever the user wants an actual code change — a branch, PR, commit range, or diff —
+  explained, documented, summarized, walked through, or reviewed as an HTML page. Only for code
+  changes: when the subject is anything else (a concept, an architecture, research, a plain
+  document), this skill does not apply — use explain-in-html alone.
 ---
 
 # Code changes report
