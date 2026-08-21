@@ -22,6 +22,7 @@ or a natural-language description ("default language to Chinese", "reports under
    file `.claude/explain-in-html.local.md` only when the user says the change is for this
    project. If the project file already overrides a key being changed at user level, point that
    out — the project value would keep winning there.
-3. Edit only the requested keys in the file's YAML frontmatter: create the file (with a minimal
-   frontmatter block) if it doesn't exist; preserve every other key and any markdown body.
+3. Edit only the requested keys in the file's YAML frontmatter: if the file doesn't exist,
+   create it containing only the changed keys — never snapshot the defaults into it; preserve
+   every other key and any markdown body.
 4. Confirm each changed key: new value, which file, and its effective result.

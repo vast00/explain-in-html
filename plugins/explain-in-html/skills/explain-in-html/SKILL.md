@@ -49,8 +49,11 @@ When they ask to change a default — in natural language ("from now on default 
 "以后报告放到 ~/reports"), or via the `/explain-in-html:settings` command — treat it as a
 settings edit: update the settings file (user file by default; the project file only when the
 change is clearly for this project), touching only the relevant keys and preserving the rest of
-the file, then confirm the new value and which file it landed in. A one-off request ("this time
-in English") is not a settings change — apply it to the current page only.
+the file, then confirm the new value and which file it landed in. When the file doesn't exist
+yet, create it with only the changed keys — never snapshot the defaults into it (written values
+override skill defaults forever, so copied defaults would freeze and shadow future ones). A
+one-off request ("this time in English") is not a settings change — apply it to the current
+page only.
 
 ## Workflow
 
