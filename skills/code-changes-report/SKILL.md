@@ -202,10 +202,13 @@ These are the goals to hit. *How* you express each one in HTML is up to you.
   Badge the key files in both the table of contents and their body sections, so a reader knows at
   a glance where to focus first.
 
-- **Every file section is collapsible.** With every changed line rendered, pages get long — each
-  file's section must collapse/expand (inline JS, self-contained) so the reader can fold what
-  they're done with and keep the page navigable. Sensible default states are your call (e.g. test
-  or long mechanical blocks may start collapsed).
+- **Every file section is collapsible, and the fold state is remembered.** With every changed
+  line rendered, pages get long — each file's section must collapse/expand (inline JS,
+  self-contained) so the reader can fold what they're done with and keep the page navigable.
+  Sensible default states are your call (e.g. test or long mechanical blocks may start
+  collapsed). On refresh or reopen, each section shows as the reader last left it, falling back
+  to the defaults when nothing is remembered. How you remember it is your choice — but
+  remembering is an enhancement: where it can't work, collapsing itself must still work.
 
 - **Cover tests and generated files.** Tests get explained too — what behavioral rules the cases
   lock in (each test name is a rule); show a few representative cases, not all of them. Generated /
