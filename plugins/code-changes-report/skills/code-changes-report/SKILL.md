@@ -39,12 +39,9 @@ resolution order, its "Changing settings" rules.
 
 ## Two modes — Dev and Share (factory default: `dev`)
 
-The modes are `explain-in-html`'s **Dev / Share modes** — that skill owns their shared meaning:
-default language shapes (Dev: single language per its Language rules; Share: multi-language
-switchable page; the user's explicit request can override either), editor links (Dev: baked-in
-absolute local paths; Share: relative paths + the reader-supplied repo-root input box — don't
-re-implement it), and Share's no-local-traces / sandbox-survival requirements. This skill adds
-the report-specific differences:
+The modes are `explain-in-html`'s **Dev / Share modes** — that skill owns their shared meaning
+(language shapes, links, no-leak / sandbox rules). This skill adds the report-specific
+differences:
 
 | | **Dev mode** (private) | **Share mode** (shareable) |
 |---|---|---|
@@ -216,7 +213,7 @@ These are the goals to hit. *How* you express each one in HTML is up to you.
 
 ## Render and verify
 
-- **Render via `explain-in-html`** — use that skill. Name files `<feature>-<mode>.html`.
+- **Render via `explain-in-html`** — use that skill.
 
 - **Verify before declaring done:**
   - No horizontal scrolling (per `explain-in-html`'s rule — code reports are where it breaks:
@@ -239,11 +236,9 @@ These are the goals to hit. *How* you express each one in HTML is up to you.
 
 ## Multi-language
 
-A multi-language request defaults to a Share-mode report (`explain-in-html`'s mode↔language
-defaults; the user's explicit specification wins) — follow that skill's language rules; it owns
-how languages are presented and handled. The one requirement this skill adds: across
-languages, all real code, file paths, and editor links stay identical — only natural-language text
-differs.
+`explain-in-html` owns how languages are presented and handled. The one requirement this skill
+adds: across languages, all real code, file paths, and editor links stay identical — only
+natural-language text differs.
 
 ## When iterating
 
