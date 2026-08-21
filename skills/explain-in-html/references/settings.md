@@ -1,7 +1,24 @@
 # Viewing and changing settings
 
 The keys, their defaults, and the resolution order (project file → user file → defaults) are
-defined in SKILL.md's Settings section — this file only defines how to view and change them.
+defined in SKILL.md's Settings section — this file defines how to view and change them.
+
+## The `settings` option (structured form)
+
+When the skill is invoked with an argument line starting with `settings`, parse it as:
+
+```
+settings                            view every key: effective value + source
+settings <key>                      view that one key
+settings <key> <value>              set the key (user file by default)
+settings <key> <value> --project    set the key in the project file
+settings unset <key> [--project]    remove the key so it falls back to the next level
+```
+
+Apply the same value validation and edit rules as below. An argument line after `settings` that
+doesn't match these forms — and any request without the `settings` keyword — is a
+natural-language request; handle it with the rules below. Natural language works everywhere:
+in plain conversation without invoking the skill, and as the invocation argument.
 
 **Viewing** (the user asks what the current settings are): show every key with its effective
 value and where that value comes from (project file / user file / default). Then ask whether
