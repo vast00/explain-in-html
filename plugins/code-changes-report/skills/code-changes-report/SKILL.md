@@ -161,6 +161,11 @@ These are the goals to hit. *How* you express each one in HTML is up to you.
   context at a glance. Make code readable (e.g. syntax coloring) in whatever way you choose, but
   keep the page self-contained — no external highlighter libraries.
 
+- **Every code block shows real source line numbers on the left — mandatory.** The file's
+  actual line numbers at the pinned ref, matching the editor links' targets, so the reader can
+  jump from any rendered line into the editor. Numbers must survive line wrapping: a wrapped
+  line keeps exactly one number.
+
 - **No phantom blank lines between rendered lines.** A code block renders exactly as compact as
   the real source: adjacent source lines (and an annotation with the code it explains) are
   adjacent on the page; a blank line appears only where the source has one. The way to get this:
