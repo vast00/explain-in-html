@@ -26,16 +26,32 @@ gemini extensions install https://github.com/vast00/explain-in-html
 
 ## Two modes
 
-- **Dev mode** (default) — a page for yourself, on this machine: single language by default,
-  editor deep-links with absolute local paths.
-- **Share mode** — a page for anyone: multi-language switchable by default (your `languages`
-  set, or the languages you name), no personal paths or machine-specific values, relative file
-  links with an on-page "your repo root" input, and it survives sandboxed viewers where scripts
-  or storage can't run.
+**Dev mode** (default) — a page for yourself, on this machine.
 
-Mode and language shape are linked by default (several languages ⇒ Share, one language ⇒ Dev),
-but an explicit request wins — a shareable single-language page is fine. Each mode's link and
-no-leak rules always stay with the mode.
+- Single language by default, following `default_language` (`auto` = the language you
+  converse in, or a fixed tag).
+- editor deep-links with absolute local paths.
+
+**Share mode** — a page for anyone.
+
+- Multi-language switchable by default: your `languages` set, or the languages you name.
+- No personal paths or machine-specific values; file links are relative, composed from an
+  on-page "your repo root" input; survives sandboxed viewers where scripts or storage
+  can't run.
+
+**Picking the mode**
+
+Language count hints the mode:  
+Several languages ("in en, ja and zh-Hans") ⇒ Share, a single one ("in ja") ⇒ Dev.  
+But what you explicitly ask for always wins — a shareable single-language page is fine. Whichever way a mode is chosen, its link and no-leak rules always apply.
+
+- **Dev**: it's the default — just ask for a page, nothing to say. When your request would
+  otherwise read as Share (e.g. it asks for several languages), force Dev with "just for me"
+  or "in dev mode".
+- **Share**: name it ("in share mode", "make it shareable"), use audience words ("for the
+  team", "for reviewers"), or ask for several languages ("in English and Japanese").
+- To change which mode you get by default, set `default_mode: share` (or `dev`) in the
+  settings file (see Configuration below).
 
 ## Configuration
 
