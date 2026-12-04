@@ -1,6 +1,6 @@
 {
   "name": "explain-in-html",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Respond with rich, self-contained HTML pages instead of plain text — diagrams, mockups, tables, multi-language switching — plus a code-changes-report skill that walks a reader through a branch / PR / diff file-by-file with editor deep-links.",
   "author": {
     "name": "vast00",
