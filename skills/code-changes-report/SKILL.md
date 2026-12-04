@@ -224,9 +224,8 @@ These are the goals to hit. *How* you express each one in HTML is up to you.
 
 - **Verify before declaring done** (each item tagged with the mode it applies to):
   - (both) No horizontal scrolling (per `explain-in-html`'s rule — code reports are where it
-    breaks: long source lines plus line numbers, diff emphasis, and annotations). Check that
-    the *widest changed line* in the report wraps in place with all of those still reading
-    cleanly.
+    breaks: long source lines plus line numbers, diff emphasis, and annotations). The code
+    block's CSS wraps long lines, with all of those still reading cleanly.
   - (both) Every file from the diff is represented (source / tests / generated). State the count.
   - (both) Every changed *line* is present, not just every file — reconcile the code shown
     against the diff's per-file line counts.
