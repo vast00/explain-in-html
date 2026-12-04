@@ -1,6 +1,7 @@
 ---
 name: explain-in-html
 description: Respond with a rich HTML page instead of plain text, then open it in the browser. Use this skill whenever the user asks to "explain in HTML", "respond in HTML", "show me in a page", "make an HTML for this", "in html", or wants any response rendered as a visual HTML page. Works for any content — explanations, summaries, comparisons, research findings, code walkthroughs, lists, or any information that benefits from richer formatting than terminal text. Also use it when the user wants to view or change this skill's settings (output directory, default mode, languages, theme, editor links).
+allowed-tools: Read(~/.explain-in-html/config.yaml)
 ---
 
 # Respond in HTML
@@ -9,12 +10,26 @@ Render the response as a self-contained HTML file and open it in the browser.
 
 ## Settings
 
-This skill is configurable. Before generating the page, resolve settings in this order
-(first match wins per key):
+This skill is configurable. Settings resolve in this order (first match wins per key):
 
 1. Project settings: `.explain-in-html/config.local.yaml` in the current project root
 2. User settings: `~/.explain-in-html/config.yaml`
 3. The defaults below
+
+Both files are read when this skill loads; what each holds right now is shown here. Use it
+as shown — do not read the files again.
+
+Project settings:
+
+!`cat .explain-in-html/config.local.yaml 2>/dev/null || echo "(no file)"`
+
+User settings:
+
+!`cat ~/.explain-in-html/config.yaml 2>/dev/null || echo "(no file)"`
+
+Where one of the two shows a command instead of a file's content, it was not filled in: run
+that command once and use its output. A setting changed later in this conversation replaces
+what is shown here.
 
 A settings file is plain YAML:
 
